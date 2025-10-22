@@ -1,0 +1,45 @@
+[project]
+name = "expense-tracker"
+version = "0.1.0"
+description = "Django REST API for tracking user expenses"
+requires-python = ">=3.11"
+dependencies = [
+    "django>=5.0",
+    "djangorestframework>=3.14",
+    "drf-spectacular[sidecar]>=0.27",
+    "python-dotenv>=1.0",
+    "django-filter>=25.2",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "pytest-django>=4.8",
+    "pytest-cov>=4.1",
+    "factory-boy>=3.3",
+    "ruff>=0.8",
+    "pre-commit>=3.6",
+]
+
+[tool.ruff]
+line-length = 88
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "C4", "UP", "DJ"]
+ignore = ["E501"]  # line too long (handled by formatter)
+
+[tool.ruff.lint.isort]
+known-first-party = ["apps", "config"]
+
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "config.settings"
+python_files = ["test_*.py", "*_test.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+addopts = [
+    "--reuse-db",
+    "--cov=apps",
+    "--cov-report=term-missing",
+    "--cov-report=html",
+]
